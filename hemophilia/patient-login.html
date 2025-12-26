@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* Patient Login Specific Styles */
+        .login-page {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .patient-login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 4rem 0;
+        }
+        
+        .patient-login-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .patient-login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .patient-login-logo {
+            font-size: 4rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .patient-login-header h2 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+        }
+        
+        .patient-login-header p {
+            color: var(--medium-gray);
+        }
+        
+        .patient-login-form {
+            margin-bottom: 2rem;
+        }
+        
+        .password-input-container {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .forgot-password {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-patient-login {
+            padding: 1rem;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+        
+        .login-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .login-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #eee;
+        }
+        
+        .login-divider span {
+            background-color: var(--white);
+            padding: 0 1rem;
+            color: var(--medium-gray);
+            position: relative;
+            font-size: 0.9rem;
+        }
+        
+        .login-alternatives {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-alternative {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+        
+        .patient-login-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+            color: var(--medium-gray);
+        }
+        
+        .patient-login-footer a {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .patient-registration-info {
+            max-width: 500px;
+            margin: 3rem auto 0;
+        }
+        
+        .info-card {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary-blue);
+        }
+        
+        .info-card ul {
+            padding-left: 1.5rem;
+        }
+        
+        .info-card li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 0.5rem;
+        }
+        
+        .info-card li i {
+            color: var(--success);
+            margin-right: 0.8rem;
+        }
+        
+        .emergency-access {
+            background-color: #ffebee;
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-sm);
+            margin-top: 2rem;
+        }
+        
+        .emergency-access h4 {
+            color: var(--danger);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .patient-login-container {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+            
+            .login-alternatives {
+                flex-direction: column;
+            }
+            
+            .login-options {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="login-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Patient Portal</p>
+                    </div>
+                </div>
+                
+                <div class="nav-actions">
+                    <a href="index.html" class="btn btn-outline">Back to Main Site</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Back to Main Site</a>
+            <a href="patient-login.html" class="nav-link active">Patient Login</a>
+            <a href="staff-login.html" class="nav-link">Staff Login</a>
+        </div>
+    </header>
+
+    <!-- Patient Login Section -->
+    <section class="patient-login-section">
+        <div class="container">
+            <div class="patient-login-container animate-slide-up">
+                <div class="patient-login-header">
+                    <div class="patient-login-logo">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <h2>Patient Portal Login</h2>
+                    <p>Access your personal medical records, factor history, and support services</p>
+                </div>
+                
+                <form class="patient-login-form" id="patientLoginForm">
+                    <div class="form-group">
+                        <label>Patient ID / Email</label>
+                        <input type="text" class="form-control" placeholder="Enter your Patient ID or email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="password-input-container">
+                            <input type="password" class="form-control" id="patientPassword" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePatientPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="login-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberPatient">
+                            <label for="rememberPatient">Remember me</label>
+                        </div>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-patient-login">
+                        <i class="fas fa-sign-in-alt"></i> Login to Patient Portal
+                    </button>
+                    
+                    <div class="login-divider">
+                        <span>Or continue with</span>
+                    </div>
+                    
+                    <div class="login-alternatives">
+                        <button type="button" class="btn btn-outline btn-alternative">
+                            <i class="fas fa-mobile-alt"></i> OTP Login
+                        </button>
+                        <!-- <button type="button" class="btn btn-outline btn-alternative">
+                            <i class="fas fa-fingerprint"></i> Biometric
+                        </button> -->
+                    </div>
+                    
+                    <div class="emergency-access">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Emergency Access</h4>
+                        <p>If you're having trouble logging in and need emergency assistance, please call our helpline immediately:</p>
+                        <p style="margin-top: 0.5rem; font-weight: 600; color: var(--danger);">
+                            <i class="fas fa-phone-alt"></i> 1800-HEMO-HELP (1800-4366-4357)
+                        </p>
+                    </div>
+                </form>
+                
+                <div class="patient-login-footer">
+                    <p>New patient? <a href="contact.html">Contact us for registration</a></p>
+                    <p style="margin-top: 0.5rem;">Demo Login: Use any credentials (frontend only)</p>
+                    <a href="index.html" class="btn btn-outline" style="margin-top: 1rem;">Back to Main Website</a>
+                </div>
+            </div>
+            
+            <div class="patient-registration-info">
+                <div class="info-card animate-card">
+                    <h3><i class="fas fa-info-circle"></i> New Patient Registration</h3>
+                    <p>To register as a new patient with Hemophilia Care Society, please follow these steps:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Visit our nearest center with medical records</li>
+                        <li><i class="fas fa-check-circle"></i> Complete the patient registration form</li>
+                        <li><i class="fas fa-check-circle"></i> Submit diagnosis and treatment history</li>
+                        <li><i class="fas fa-check-circle"></i> Receive your Patient ID and login credentials</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem;">
+                        <i class="fas fa-envelope"></i> Contact for Registration
+                    </a>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        // Patient Login Specific Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle password visibility
+            const togglePassword = document.getElementById('togglePatientPassword');
+            const passwordInput = document.getElementById('patientPassword');
+            
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    this.querySelector('i').classList.toggle('fa-eye');
+                    this.querySelector('i').classList.toggle('fa-eye-slash');
+                });
+            }
+            
+            // Handle login form submission
+            const loginForm = document.getElementById('patientLoginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const submitBtn = this.querySelector('.btn-patient-login');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate login process
+                    setTimeout(() => {
+                        // Redirect to patient portal (demo only - no actual authentication)
+                        window.location.href = 'patient-portal.html';
+                    }, 1500);
+                });
+            }
+            
+            // OTP login button
+            document.querySelector('.btn-alternative').addEventListener('click', function() {
+                // Simulate OTP request
+                alert('OTP has been sent to your registered mobile number. (Demo only)');
+            });
+            
+            // Initialize animations
+            AnimationManager.init();
+        });
+    </script>
+</body>
+</html>

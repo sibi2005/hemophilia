@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Camps | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* Events Page Specific Styles */
+        .events-hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(45, 141, 181, 0.85)), url('https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .events-content {
+            padding: 5rem 0;
+        }
+        
+        .events-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #ddd;
+            flex-wrap: wrap;
+        }
+        
+        .events-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .events-tab:hover {
+            color: var(--primary-blue);
+        }
+        
+        .events-tab.active {
+            color: var(--primary-blue);
+        }
+        
+        .events-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+        
+        .events-section {
+            display: none;
+        }
+        
+        .events-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .event-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .event-image {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 4rem;
+        }
+        
+        .event-details {
+            padding: 1.8rem;
+        }
+        
+        .event-date {
+            display: inline-block;
+            background-color: var(--ribbon-red);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .event-title {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .event-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+        
+        .event-meta i {
+            color: var(--primary-blue);
+            margin-right: 0.5rem;
+        }
+        
+        .event-description {
+            margin-bottom: 1.5rem;
+            color: var(--medium-gray);
+        }
+        
+        .event-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .status-upcoming {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-ongoing {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .calendar-view {
+            margin-top: 3rem;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: #ddd;
+            border: 1px solid #ddd;
+        }
+        
+        .calendar-day {
+            background-color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            min-height: 100px;
+            border: 1px solid #eee;
+        }
+        
+        .calendar-day.header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            padding: 0.8rem;
+            min-height: auto;
+        }
+        
+        .calendar-day.today {
+            background-color: var(--light-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .calendar-day.event-day {
+            background-color: #fff8e1;
+            position: relative;
+        }
+        
+        .calendar-day.event-day:after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--ribbon-red);
+            border-radius: 50%;
+        }
+        
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-indicator {
+            font-size: 0.8rem;
+            color: var(--ribbon-red);
+            font-weight: 600;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .photo-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            height: 200px;
+            background-color: var(--light-blue);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+        
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+        
+        .workshop-details {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+        
+        .workshop-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .info-item i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .registration-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .events-hero {
+                padding: 3rem 0;
+            }
+            
+            .events-content {
+                padding: 3rem 0;
+            }
+            
+            .events-tabs {
+                flex-direction: column;
+            }
+            
+            .events-tab {
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+                font-size: 0.8rem;
+            }
+            
+            .calendar-day {
+                padding: 0.5rem;
+                min-height: 60px;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Supporting Patients, Creating Awareness</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="events.html" class="nav-link active">Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="donate.html" class="nav-link donate-link">Donate</a><br>
+                </nav>
+                
+                <div class="nav-actions">
+                    <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="events.html" class="nav-link active">Events</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mobile-actions">
+                <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Events Hero -->
+    <section class="events-hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h1 class="hero-title">Events & Camps</h1>
+                <p class="hero-description">Join our medical camps, awareness programs, workshops, and support group meetings designed for the hemophilia community.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Content -->
+    <section class="events-content">
+        <div class="container">
+            <!-- Events Tabs -->
+            <div class="events-tabs">
+                <button class="events-tab active" data-target="upcoming">Upcoming Events</button>
+                <button class="events-tab" data-target="past">Past Events</button>
+                <button class="events-tab" data-target="camps">Medical Camps</button>
+                <button class="events-tab" data-target="workshops">Workshops</button>
+                <button class="events-tab" data-target="calendar">Calendar</button>
+            </div>
+            
+            <!-- Upcoming Events -->
+            <div id="upcoming" class="events-section active">
+                <h2 class="section-title">Upcoming Events</h2>
+                <p class="section-subtitle">Register for our upcoming programs and medical camps</p>
+                
+                <div class="events-grid">
+                    <div class="event-card animate-card">
+                        <div class="event-image">
+                            <i class="fas fa-clinic-medical"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">25 July 2023</div>
+                            <span class="event-status status-upcoming">Upcoming</span>
+                            <h3 class="event-title">Free Factor Distribution Camp</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> City Hospital, Mumbai</span>
+                                <span><i class="fas fa-clock"></i> 9:00 AM - 4:00 PM</span>
+                            </div>
+                            <p class="event-description">Monthly free factor distribution for registered patients. Bring your medical records and previous prescriptions.</p>
+                            <div class="event-actions">
+                                <a href="#" class="btn btn-primary">Register Now</a>
+                                <a href="#" class="btn btn-outline">More Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card animate-card">
+                        <div class="event-image">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">30 July 2023</div>
+                            <span class="event-status status-upcoming">Upcoming</span>
+                            <h3 class="event-title">Hemophilia Support Group Meeting</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Community Center, Andheri</span>
+                                <span><i class="fas fa-clock"></i> 3:00 PM - 5:00 PM</span>
+                            </div>
+                            <p class="event-description">Monthly support group meeting for patients and families. Share experiences and coping strategies.</p>
+                            <div class="event-actions">
+                                <a href="#" class="btn btn-primary">Join Meeting</a>
+                                <a href="#" class="btn btn-outline">More Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card animate-card">
+                        <div class="event-image">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">5 August 2023</div>
+                            <span class="event-status status-upcoming">Upcoming</span>
+                            <h3 class="event-title">Awareness Workshop in Schools</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Various Schools, Mumbai</span>
+                                <span><i class="fas fa-clock"></i> 10:00 AM - 1:00 PM</span>
+                            </div>
+                            <p class="event-description">Awareness sessions about hemophilia in schools to promote early diagnosis and reduce stigma.</p>
+                            <div class="event-actions">
+                                <a href="#" class="btn btn-primary">Volunteer</a>
+                                <a href="#" class="btn btn-outline">More Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card animate-card">
+                        <div class="event-image">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">15 August 2023</div>
+                            <span class="event-status status-upcoming">Upcoming</span>
+                            <h3 class="event-title">Blood Donation Drive</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Central Park, Bandra</span>
+                                <span><i class="fas fa-clock"></i> 8:00 AM - 6:00 PM</span>
+                            </div>
+                            <p class="event-description">Join our blood donation drive to support hemophilia patients. Donors receive health checkup and certificate.</p>
+                            <div class="event-actions">
+                                <a href="#" class="btn btn-primary">Register as Donor</a>
+                                <a href="#" class="btn btn-outline">More Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Past Events -->
+            <div id="past" class="events-section">
+                <h2 class="section-title">Past Events</h2>
+                <p class="section-subtitle">Events that made a difference in our community</p>
+                
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">15 June 2023</div>
+                            <span class="event-status status-completed">Completed</span>
+                            <h3 class="event-title">Medical Checkup Camp</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-users"></i> 85 Patients</span>
+                                <span><i class="fas fa-check-circle"></i> Successful</span>
+                            </div>
+                            <p class="event-description">Free medical checkup camp for hemophilia patients with specialist consultations and factor distribution.</p>
+                            <a href="gallery.html" class="btn btn-outline">View Photos</a>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card">
+                        <div class="event-image">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="event-details">
+                            <div class="event-date">17 April 2023</div>
+                            <span class="event-status status-completed">Completed</span>
+                            <h3 class="event-title">World Hemophilia Day Rally</h3>
+                            <div class="event-meta">
+                                <span><i class="fas fa-users"></i> 200+ Participants</span>
+                                <span><i class="fas fa-check-circle"></i> Successful</span>
+                            </div>
+                            <p class="event-description">Awareness rally and public event to mark World Hemophilia Day with speeches and cultural programs.</p>
+                            <a href="gallery.html" class="btn btn-outline">View Photos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Medical Camps -->
+            <div id="camps" class="events-section">
+                <h2 class="section-title">Medical Camps</h2>
+                <p class="section-subtitle">Specialized healthcare camps for hemophilia patients</p>
+                
+                <div class="workshop-details">
+                    <h3>Monthly Medical Camp Features</h3>
+                    <div class="workshop-info">
+                        <div class="info-item">
+                            <i class="fas fa-user-md"></i>
+                            <h4>Specialist Doctors</h4>
+                            <p>Consultation with hematologists, physiotherapists, and orthopedic specialists</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-pills"></i>
+                            <h4>Free Medication</h4>
+                            <p>Distribution of factor concentrates, pain relief, and essential medicines</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-flask"></i>
+                            <h4>Diagnostic Tests</h4>
+                            <p>Blood tests, factor level testing, and joint ultrasound screening</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-comments"></i>
+                            <h4>Counseling</h4>
+                            <p>Psychological counseling and nutritional guidance for patients and families</p>
+                        </div>
+                    </div>
+                    
+                    <div class="registration-form">
+                        <h3>Camp Registration</h3>
+                        <form>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="tel" class="form-control" placeholder="Enter contact number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Select Camp Date</label>
+                                <select class="form-control">
+                                    <option value="">Select camp date</option>
+                                    <option value="25-july">25 July 2023 - Mumbai</option>
+                                    <option value="15-aug">15 August 2023 - Pune</option>
+                                    <option value="5-sep">5 September 2023 - Delhi</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Any Specific Medical Concerns?</label>
+                                <textarea class="form-control" rows="3" placeholder="Mention any specific health concerns"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Register for Camp</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calendar View -->
+            <div id="calendar" class="events-section">
+                <div class="calendar-view">
+                    <div class="calendar-header">
+                        <h2>July 2023</h2>
+                        <div>
+                            <button class="btn btn-outline btn-small">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <button class="btn btn-outline btn-small">
+                                Today
+                            </button>
+                            <button class="btn btn-outline btn-small">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="calendar-grid">
+                        <!-- Calendar headers -->
+                        <div class="calendar-day header">Sun</div>
+                        <div class="calendar-day header">Mon</div>
+                        <div class="calendar-day header">Tue</div>
+                        <div class="calendar-day header">Wed</div>
+                        <div class="calendar-day header">Thu</div>
+                        <div class="calendar-day header">Fri</div>
+                        <div class="calendar-day header">Sat</div>
+                        
+                        <!-- Calendar days -->
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day">30</div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        
+                        <!-- More days with events marked -->
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day event-day">5
+                            <div class="event-indicator">Workshop</div>
+                        </div>
+                        <div class="calendar-day">6</div>
+                        <div class="calendar-day">7</div>
+                        <div class="calendar-day">8</div>
+                        <div class="calendar-day">9</div>
+                        
+                        <div class="calendar-day">10</div>
+                        <div class="calendar-day">11</div>
+                        <div class="calendar-day">12</div>
+                        <div class="calendar-day">13</div>
+                        <div class="calendar-day">14</div>
+                        <div class="calendar-day event-day">15
+                            <div class="event-indicator">Camp</div>
+                        </div>
+                        <div class="calendar-day">16</div>
+                        
+                        <div class="calendar-day">17</div>
+                        <div class="calendar-day">18</div>
+                        <div class="calendar-day">19</div>
+                        <div class="calendar-day">20</div>
+                        <div class="calendar-day">21</div>
+                        <div class="calendar-day">22</div>
+                        <div class="calendar-day">23</div>
+                        
+                        <div class="calendar-day">24</div>
+                        <div class="calendar-day event-day today">25
+                            <div class="event-indicator">Camp</div>
+                        </div>
+                        <div class="calendar-day">26</div>
+                        <div class="calendar-day">27</div>
+                        <div class="calendar-day">28</div>
+                        <div class="calendar-day">29</div>
+                        <div class="calendar-day event-day">30
+                            <div class="event-indicator">Support Group</div>
+                        </div>
+                        
+                        <div class="calendar-day">31</div>
+                        <div class="calendar-day">1</div>
+                        <div class="calendar-day">2</div>
+                        <div class="calendar-day">3</div>
+                        <div class="calendar-day">4</div>
+                        <div class="calendar-day">5</div>
+                        <div class="calendar-day">6</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Head Office:</strong><br>
+                                123 Care Street, Medical Complex,<br>
+                                Mumbai, Maharashtra - 400001
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +91 22 1234 5678<br>
+                                Helpline: 1800-HEMO-HELP
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@hemophiliacare.org<br>
+                                support@hemophiliacare.org
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="events.html">Events & Camps</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="news.html">News & Updates</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="patient-login.html">Patient Portal</a></li>
+                        <li><a href="staff-login.html">Staff Portal</a></li>
+                        <li><a href="volunteer.html">Volunteer Registration</a></li>
+                        <li><a href="#">Annual Report 2023</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Transparency Report</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, services, and hemophilia care news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hemophilia Care Society. All Rights Reserved. | Registration No: MH/2023/123456</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">This is a frontend-only demonstration website for UI/UX purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Event Registration Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Event Registration</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Event registration form -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+        // Events Page Specific Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event tabs functionality
+            const tabs = document.querySelectorAll('.events-tab');
+            const sections = document.querySelectorAll('.events-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Show target section
+                    const targetSection = document.getElementById(target);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+            
+            // Event card registration buttons
+            document.querySelectorAll('.event-card .btn-primary').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const eventTitle = this.closest('.event-card').querySelector('.event-title').textContent;
+                    const eventDate = this.closest('.event-card').querySelector('.event-date').textContent;
+                    
+                    // Open registration modal
+                    ModalManager.open('eventModal');
+                    
+                    // Set event details in modal
+                    const modalTitle = document.querySelector('#eventModal .modal-header h3');
+                    if (modalTitle) {
+                        modalTitle.innerHTML = `<i class="fas fa-calendar-plus"></i> Register for: ${eventTitle}`;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

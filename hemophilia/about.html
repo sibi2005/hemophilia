@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(45, 141, 181, 0.85)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .about-content {
+            padding: 5rem 0;
+        }
+        
+        .about-section {
+            margin-bottom: 4rem;
+        }
+        
+        .about-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .history-timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .history-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -0.75rem;
+            top: 0.5rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--ribbon-red);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--primary-blue);
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .objective-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light-blue);
+            transition: var(--transition);
+        }
+        
+        .objective-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .objective-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            background-color: var(--white);
+            border-radius: 50%;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .team-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--primary-blue);
+        }
+        
+        .team-name {
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-position {
+            color: var(--ribbon-red);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .team-description {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .achievement-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--success);
+        }
+        
+        .achievement-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .registration-details {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+        
+        .registration-details h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .detail-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .detail-item h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero {
+                padding: 3rem 0;
+            }
+            
+            .about-content {
+                padding: 3rem 0;
+            }
+            
+            .objectives-grid,
+            .team-grid,
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Supporting Patients, Creating Awareness</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link active">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="donate.html" class="nav-link donate-link">Donate</a><br>
+                </nav>
+                
+                <div class="nav-actions">
+                    <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About Us</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mobile-actions">
+                <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h1 class="hero-title">About Hemophilia Care Society</h1>
+                <p class="hero-description">For over 15 years, we've been dedicated to supporting hemophilia patients and raising awareness about bleeding disorders across the nation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <!-- Society History -->
+            <div class="about-section animate-fade-in">
+                <h2 class="section-title">Our History</h2>
+                <p class="section-subtitle">From humble beginnings to a national movement for hemophilia care</p>
+                
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2008</div>
+                        <div class="timeline-content card">
+                            <h3>Foundation</h3>
+                            <p>Hemophilia Care Society was founded by Dr. Rajesh Mehta and a group of parents with hemophiliac children. Started with just 12 registered patients in Mumbai.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-content card">
+                            <h3>First Free Factor Camp</h3>
+                            <p>Organized our first free factor distribution camp, serving 85 patients. Established partnerships with 3 major hospitals in Maharashtra.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content card">
+                            <h3>National Recognition</h3>
+                            <p>Received recognition from the Ministry of Health & Family Welfare. Expanded operations to 5 states with over 500 registered patients.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content card">
+                            <h3>COVID Response Initiative</h3>
+                            <p>Launched emergency home delivery of clotting factors during pandemic lockdowns. Served over 1,200 patients with critical medication.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content card">
+                            <h3>Present Day</h3>
+                            <p>Serving over 1,200 patients across 8 states. Operating 12 regional centers with 24/7 emergency support services.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Objectives -->
+            <div class="about-section animate-fade-in">
+                <h2 class="section-title">Our Objectives</h2>
+                <p class="section-subtitle">The guiding principles that drive our work every day</p>
+                
+                <div class="objectives-grid">
+                    <div class="objective-card animate-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Medical Support</h3>
+                        <p>Provide timely and accessible medical care including free clotting factors, emergency treatment, and specialized healthcare services.</p>
+                    </div>
+                    
+                    <div class="objective-card animate-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Education & Awareness</h3>
+                        <p>Conduct awareness programs to dispel myths and educate communities about hemophilia management and prevention.</p>
+                    </div>
+                    
+                    <div class="objective-card animate-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Patient Empowerment</h3>
+                        <p>Empower patients and families through counseling, support groups, and skills training for better quality of life.</p>
+                    </div>
+                    
+                    <div class="objective-card animate-card">
+                        <div class="objective-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Research & Advocacy</h3>
+                        <p>Support medical research and advocate for better healthcare policies and insurance coverage for bleeding disorders.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Registration Details -->
+            <div class="about-section animate-fade-in">
+                <h2 class="section-title">Registration Details</h2>
+                
+                <div class="registration-details">
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <h4><i class="fas fa-id-card"></i> Registration Number</h4>
+                            <p>MH/2008/456789</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4><i class="fas fa-balance-scale"></i> Registration Act</h4>
+                            <p>Registered under Societies Registration Act, 1860</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4><i class="fas fa-file-invoice"></i> 12A & 80G Certified</h4>
+                            <p>Donations are tax-exempt under sections 12A and 80G</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4><i class="fas fa-globe"></i> PAN Number</h4>
+                            <p>AAATH1234F</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Download Registration Certificate
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Governing Body -->
+            <div class="about-section animate-fade-in">
+                <h2 class="section-title">Governing Body</h2>
+                <p class="section-subtitle">Our dedicated leadership team driving the mission forward</p>
+                
+                <div class="team-grid">
+                    <div class="team-card animate-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="team-name">Dr. Anjali Sharma</h3>
+                        <div class="team-position">President</div>
+                        <p class="team-description">Senior Hematologist with 25+ years experience in bleeding disorders management.</p>
+                    </div>
+                    
+                    <div class="team-card animate-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="team-name">Mr. Rajesh Verma</h3>
+                        <div class="team-position">Vice President</div>
+                        <p class="team-description">Father of a hemophilia patient and social worker dedicated to patient advocacy.</p>
+                    </div>
+                    
+                    <div class="team-card animate-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <h3 class="team-name">Ms. Priya Patel</h3>
+                        <div class="team-position">Secretary</div>
+                        <p class="team-description">Registered nurse specializing in hemophilia care and patient education.</p>
+                    </div>
+                    
+                    <div class="team-card animate-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="team-name">Mr. Amit Joshi</h3>
+                        <div class="team-position">Treasurer</div>
+                        <p class="team-description">Chartered accountant ensuring transparent financial management.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="about-section animate-fade-in">
+                <h2 class="section-title">Our Achievements</h2>
+                <p class="section-subtitle">Milestones that demonstrate our impact</p>
+                
+                <div class="achievements-grid">
+                    <div class="achievement-card animate-card">
+                        <div class="achievement-number">1,200+</div>
+                        <h3>Patients Registered</h3>
+                        <p>Serving hemophilia patients across India with comprehensive care.</p>
+                    </div>
+                    
+                    <div class="achievement-card animate-card">
+                        <div class="achievement-number">85+</div>
+                        <h3>Medical Camps</h3>
+                        <p>Organized free medical checkup and factor distribution camps.</p>
+                    </div>
+                    
+                    <div class="achievement-card animate-card">
+                        <div class="achievement-number">45,000+</div>
+                        <h3>Factor Units Distributed</h3>
+                        <p>Provided life-saving clotting factors to patients in need.</p>
+                    </div>
+                    
+                    <div class="achievement-card animate-card">
+                        <div class="achievement-number">200+</div>
+                        <h3>Awareness Programs</h3>
+                        <p>Conducted workshops and seminars across schools and communities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Head Office:</strong><br>
+                                123 Care Street, Medical Complex,<br>
+                                Mumbai, Maharashtra - 400001
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +91 22 1234 5678<br>
+                                Helpline: 1800-HEMO-HELP
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@hemophiliacare.org<br>
+                                support@hemophiliacare.org
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="events.html">Events & Camps</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="news.html">News & Updates</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="patient-login.html">Patient Portal</a></li>
+                        <li><a href="staff-login.html">Staff Portal</a></li>
+                        <li><a href="volunteer.html">Volunteer Registration</a></li>
+                        <li><a href="#">Annual Report 2023</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Transparency Report</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, services, and hemophilia care news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hemophilia Care Society. All Rights Reserved. | Registration No: MH/2023/123456</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">This is a frontend-only demonstration website for UI/UX purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Help Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-ambulance"></i> Emergency Assistance Request</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Emergency form content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+</html>

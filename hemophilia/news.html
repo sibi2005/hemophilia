@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Updates | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* News Page Specific Styles */
+        .news-hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(45, 141, 181, 0.85)), url('https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .news-content {
+            padding: 5rem 0;
+        }
+        
+        .news-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light-blue);
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary-blue);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .news-image {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 3rem;
+        }
+        
+        .news-details {
+            padding: 1.8rem;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+        
+        .news-date {
+            color: var(--ribbon-red);
+            font-weight: 600;
+        }
+        
+        .news-category {
+            background-color: var(--light-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .news-title {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+        }
+        
+        .news-excerpt {
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .read-more:hover {
+            gap: 0.8rem;
+        }
+        
+        .featured-news {
+            margin-top: 4rem;
+        }
+        
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .featured-image {
+            height: 300px;
+            background-color: var(--light-blue);
+        }
+        
+        .featured-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-badge {
+            display: inline-block;
+            background-color: var(--ribbon-red);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .featured-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .government-schemes {
+            margin-top: 4rem;
+            background-color: var(--light-blue);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+        }
+        
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .scheme-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--success);
+        }
+        
+        .scheme-title {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .scheme-details {
+            margin-bottom: 1.5rem;
+            color: var(--medium-gray);
+        }
+        
+        .scheme-eligibility {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius-sm);
+            margin-top: 1rem;
+        }
+        
+        .scheme-eligibility h4 {
+            color: var(--success);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .announcements-section {
+            margin-top: 4rem;
+        }
+        
+        .announcement-list {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .announcement-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        
+        .announcement-item:last-child {
+            border-bottom: none;
+        }
+        
+        .announcement-icon {
+            background-color: var(--light-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .announcement-content {
+            flex: 1;
+        }
+        
+        .announcement-date {
+            color: var(--ribbon-red);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .newsletter-section {
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .newsletter-box {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            color: var(--white);
+            margin-top: 2rem;
+        }
+        
+        .newsletter-box h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-box p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .newsletter-form-inline {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 992px) {
+            .featured-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .news-hero {
+                padding: 3rem 0;
+            }
+            
+            .news-content {
+                padding: 3rem 0;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form-inline {
+                flex-direction: column;
+            }
+            
+            .newsletter-box {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Supporting Patients, Creating Awareness</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="news.html" class="nav-link active">News</a>
+                    <a href="donate.html" class="nav-link donate-link">Donate</a><br>
+                </nav>
+                
+                <div class="nav-actions">
+                    <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="news.html" class="nav-link active">News</a>
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mobile-actions">
+                <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- News Hero -->
+    <section class="news-hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h1 class="hero-title">News & Updates</h1>
+                <p class="hero-description">Stay informed with the latest news, government schemes, medical updates, and announcements from the Hemophilia Care Society.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Content -->
+    <section class="news-content">
+        <div class="container">
+            <!-- News Categories -->
+            <div class="news-categories animate-fade-in">
+                <button class="category-btn active" data-category="all">All News</button>
+                <button class="category-btn" data-category="government">Government Schemes</button>
+                <button class="category-btn" data-category="medical">Medical Updates</button>
+                <button class="category-btn" data-category="society">Society News</button>
+                <button class="category-btn" data-category="announcements">Announcements</button>
+                <button class="category-btn" data-category="research">Research</button>
+            </div>
+            
+            <!-- News Grid -->
+            <div class="news-grid">
+                <div class="news-card animate-card" data-category="government">
+                    <div class="news-image">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">15 July 2023</span>
+                            <span class="news-category">Government Scheme</span>
+                        </div>
+                        <h3 class="news-title">New Health Ministry Scheme for Hemophilia Patients</h3>
+                        <p class="news-excerpt">The Ministry of Health has announced a new scheme providing free clotting factors to all registered hemophilia patients below poverty line.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card animate-card" data-category="medical">
+                    <div class="news-image">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">10 July 2023</span>
+                            <span class="news-category">Medical Update</span>
+                        </div>
+                        <h3 class="news-title">New Extended Half-Life Factor Approved</h3>
+                        <p class="news-excerpt">CDSCO approves new extended half-life factor VIII that requires less frequent dosing, improving quality of life for patients.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card animate-card" data-category="society">
+                    <div class="news-image">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">5 July 2023</span>
+                            <span class="news-category">Society News</span>
+                        </div>
+                        <h3 class="news-title">Hemophilia Care Society Completes 15 Years</h3>
+                        <p class="news-excerpt">Celebrating 15 years of service with special events and recognition ceremonies planned throughout the month.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card animate-card" data-category="announcements">
+                    <div class="news-image">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">1 July 2023</span>
+                            <span class="news-category">Announcement</span>
+                        </div>
+                        <h3 class="news-title">Upcoming Medical Camp Dates Announced</h3>
+                        <p class="news-excerpt">Schedule for July-August medical camps released. Registration now open for patients in Mumbai, Pune, and Delhi.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card animate-card" data-category="research">
+                    <div class="news-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">25 June 2023</span>
+                            <span class="news-category">Research</span>
+                        </div>
+                        <h3 class="news-title">Gene Therapy Trials Show Promising Results</h3>
+                        <p class="news-excerpt">International clinical trials for hemophilia gene therapy report significant reduction in bleeding episodes.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card animate-card" data-category="government">
+                    <div class="news-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="news-details">
+                        <div class="news-meta">
+                            <span class="news-date">20 June 2023</span>
+                            <span class="news-category">Government Scheme</span>
+                        </div>
+                        <h3 class="news-title">Insurance Coverage Expanded for Bleeding Disorders</h3>
+                        <p class="news-excerpt">IRDAI mandates all health insurance policies to cover hemophilia treatment including factor replacement therapy.</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured News -->
+            <div class="featured-news animate-fade-in">
+                <h2 class="section-title">Featured News</h2>
+                
+                <div class="featured-card">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1586773860418-dc22f8b874bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Featured News" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="featured-content">
+                        <span class="featured-badge">Breaking News</span>
+                        <h3 class="featured-title">National Hemophilia Registry Launched</h3>
+                        <p class="news-excerpt">The government has launched a National Hemophilia Registry to track patients, treatment patterns, and outcomes across the country. This will help in better resource allocation and policy planning.</p>
+                        <div class="news-meta" style="margin-top: auto;">
+                            <span class="news-date">30 June 2023</span>
+                            <span class="news-category">Government Initiative</span>
+                        </div>
+                        <a href="#" class="read-more" style="margin-top: 1.5rem;">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Government Schemes -->
+            <div class="government-schemes animate-fade-in">
+                <h2 class="section-title">Government Schemes</h2>
+                <p class="section-subtitle" style="color: var(--white); opacity: 0.9;">Important government initiatives and support programs for hemophilia patients</p>
+                
+                <div class="schemes-grid">
+                    <div class="scheme-card animate-card">
+                        <h3 class="scheme-title">Rashtriya Arogya Nidhi (RAN)</h3>
+                        <p class="scheme-details">Provides financial assistance to patients living below poverty line for treatment of life-threatening diseases including hemophilia.</p>
+                        <div class="scheme-eligibility">
+                            <h4>Eligibility:</h4>
+                            <ul>
+                                <li>Annual family income below ₹1,00,000</li>
+                                <li>BPL card or income certificate required</li>
+                                <li>Treatment at government hospitals only</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Apply Now</a>
+                    </div>
+                    
+                    <div class="scheme-card animate-card">
+                        <h3 class="scheme-title">Health Minister's Discretionary Grant (HMDG)</h3>
+                        <p class="scheme-details">Financial assistance for expensive treatments not covered under other schemes. Can be used for factor concentrates and surgeries.</p>
+                        <div class="scheme-eligibility">
+                            <h4>Eligibility:</h4>
+                            <ul>
+                                <li>All income groups eligible</li>
+                                <li>Medical necessity certificate required</li>
+                                <li>Maximum assistance: ₹5,00,000 per year</li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            
+            
+                   
+            <!-- Newsletter Subscription -->
+            <div class="newsletter-section animate-fade-in">
+                <h2 class="section-title">Stay Updated</h2>
+                <p class="section-subtitle">Subscribe to our newsletter for the latest news and updates</p>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Head Office:</strong><br>
+                                123 Care Street, Medical Complex,<br>
+                                Mumbai, Maharashtra - 400001
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +91 22 1234 5678<br>
+                                Helpline: 1800-HEMO-HELP
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@hemophiliacare.org<br>
+                                support@hemophiliacare.org
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="events.html">Events & Camps</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="news.html">News & Updates</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="patient-login.html">Patient Portal</a></li>
+                        <li><a href="staff-login.html">Staff Portal</a></li>
+                        <li><a href="volunteer.html">Volunteer Registration</a></li>
+                        <li><a href="#">Annual Report 2023</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Transparency Report</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, services, and hemophilia care news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hemophilia Care Society. All Rights Reserved. | Registration No: MH/2023/123456</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">This is a frontend-only demonstration website for UI/UX purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- News Detail Modal -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-newspaper"></i> News Detail</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- News detail content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+        // News Page Specific Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // News category filter
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const newsCards = document.querySelectorAll('.news-card');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter news cards
+                    newsCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Read more buttons
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const newsTitle = this.closest('.news-card').querySelector('.news-title').textContent;
+                    
+                    // Open news detail modal
+                    ModalManager.open('newsModal');
+                    
+                    // Set news title in modal
+                    const modalTitle = document.querySelector('#newsModal .modal-header h3');
+                    if (modalTitle) {
+                        modalTitle.innerHTML = `<i class="fas fa-newspaper"></i> ${newsTitle}`;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

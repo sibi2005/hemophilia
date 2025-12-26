@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* Donate Page Specific Styles */
+        .donate-hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(45, 141, 181, 0.85)), url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .donate-content {
+            padding: 5rem 0;
+        }
+        
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .donation-option {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .donation-option:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .donation-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .donation-amounts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        
+        .amount-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--light-blue);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--primary-blue);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .amount-btn:hover,
+        .amount-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+        
+        .custom-amount {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .custom-amount input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-right: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .custom-amount button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .donation-form {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+        }
+        
+        .form-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+        }
+        
+        .form-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .form-tab:hover,
+        .form-tab.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: var(--primary-blue);
+            background-color: var(--light-blue);
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.8rem;
+        }
+        
+        .bank-details {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 3rem;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .detail-item {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .sponsor-options {
+            margin-top: 4rem;
+        }
+        
+        .sponsor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .sponsor-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .sponsor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .sponsor-card.featured {
+            border-top: 4px solid var(--ribbon-red);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sponsor-card.featured:before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background-color: var(--ribbon-red);
+            color: var(--white);
+            padding: 0.3rem 2rem;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .sponsor-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 1.5rem 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sponsor-features {
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+        
+        .sponsor-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .sponsor-features i {
+            color: var(--success);
+            margin-top: 0.2rem;
+        }
+        
+        .donation-benefits {
+            margin-top: 4rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+        
+        .tax-benefits {
+            background-color: #fff8e1;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .tax-benefits h3 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .donate-hero {
+                padding: 3rem 0;
+            }
+            
+            .donate-content {
+                padding: 3rem 0;
+            }
+            
+            .donation-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-tabs {
+                flex-direction: column;
+            }
+            
+            .sponsor-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sponsor-card.featured:before {
+                right: -25px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Supporting Patients, Creating Awareness</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="donate.html" class="nav-link active donate-link">Donate</a><br>
+                </nav>
+                
+                <div class="nav-actions">
+                    <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="donate.html" class="nav-link active">Donate</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mobile-actions">
+                <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Donate Hero -->
+    <section class="donate-hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h1 class="hero-title">Support Hemophilia Care</h1>
+                <p class="hero-description">Your donation helps provide life-saving clotting factors, medical care, and support to hemophilia patients in need.</p>
+                <div class="hero-buttons">
+                    <a href="#donate-now" class="btn btn-outline btn-hero" style="color: red;">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Content -->
+    <section class="donate-content">
+        <div class="container">
+            <!-- Impact Stats -->
+            <div class="stats-section animate-fade-in">
+                <div class="stats-grid">
+                    <div class="stat-item animate-counter" data-target="1247">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Patients Supported</div>
+                    </div>
+                    
+                    <div class="stat-item animate-counter" data-target="45000">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Factor Units Provided</div>
+                    </div>
+                    
+                    <div class="stat-item animate-counter" data-target="85">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Medical Camps</div>
+                    </div>
+                    
+                    <div class="stat-item animate-counter" data-target="1200">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Donors</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Donation Form -->
+             <div id="donate-now" class="sponsor-options animate-fade-in">
+                <h2 class="section-title">Make Your Donation</h2>
+                
+                <div class="form-tabs">
+                    <button class="form-tab active" data-tab="online">Online Donation</button>
+                    <button class="form-tab" data-tab="bank">Bank Transfer</button>
+                    <button class="form-tab" data-tab="cheque">Cheque/DD</button>
+                </div>
+                
+                <div id="online" class="form-tab-content active">
+                    <h3>Secure Online Payment</h3>
+                    <p>Your donation is secure and tax-deductible under section 80G of the Income Tax Act.</p>
+                    
+                    <form id="donationForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" class="form-control" placeholder="Enter email address" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" class="form-control" placeholder="Enter phone number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Donation Amount (₹) *</label>
+                                <input type="number" class="form-control" placeholder="Enter amount" min="100" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea class="form-control" rows="3" placeholder="Enter your address for tax receipt"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>PAN Number (for 80G receipt)</label>
+                            <input type="text" class="form-control" placeholder="Enter PAN number">
+                        </div>
+                        
+                        <h4 style="margin-top: 2rem;">Payment Method</h4>
+                        <div class="payment-methods">
+                            <div class="payment-method active">
+                                <div class="payment-icon">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                                <span>Credit Card</span>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <div class="payment-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <span>Debit Card</span>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <div class="payment-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <span>Net Banking</span>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <div class="payment-icon">
+                                    <i class="fab fa-google-pay"></i>
+                                </div>
+                                <span>Google Pay</span>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <div class="payment-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <span>UPI</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 2rem;">
+                            <label>
+                                <input type="checkbox" required>
+                                I agree to the <a href="#">terms and conditions</a> and authorize this transaction
+                            </label>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label>
+                                <input type="checkbox">
+                                Send me updates about how my donation is making a difference
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 2rem; padding: 1rem;">
+                            <i class="fas fa-lock"></i> Donate Securely
+                        </button>
+                    </form>
+                </div>
+                
+                <div id="bank" class="form-tab-content">
+                    <h3>Bank Transfer Details</h3>
+                    <p>Transfer your donation directly to our bank account. Email us the transaction details for your 80G receipt.</p>
+                    
+                    <div class="bank-details">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <h4>Bank Name</h4>
+                                <p>State Bank of India</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h4>Account Name</h4>
+                                <p>Hemophilia Care Society</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h4>Account Number</h4>
+                                <p>12345678901</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h4>IFSC Code</h4>
+                                <p>SBIN0001234</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h4>Branch</h5>
+                                <p>Nariman Point, Mumbai</p>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <h4>Account Type</h4>
+                                <p>Current Account</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-note" style="margin-top: 1.5rem; text-align: center;">
+                            <p><strong>Important:</strong> Email transaction details to donations@hemophiliacare.org for 80G receipt</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="cheque" class="form-tab-content">
+                    <h3>Cheque/DD Payment</h3>
+                    <p>Send your cheque or demand draft payable to "Hemophilia Care Society" to our office address.</p>
+                    
+                    <div class="detail-item" style="margin-top: 1.5rem;">
+                        <h4>Mailing Address</h4>
+                        <p>
+                            Hemophilia Care Society<br>
+                            123 Care Street, Medical Complex<br>
+                            Mumbai, Maharashtra - 400001<br>
+                            Phone: +91 22 1234 5678
+                        </p>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Sponsor a Patient
+            <div id="sponsor" class="sponsor-options animate-fade-in">
+                <h2 class="section-title">Sponsor a Patient</h2>
+                <p class="section-subtitle">Provide comprehensive support for a hemophilia patient for a specific period</p>
+                
+                <div class="sponsor-grid">
+                    <div class="sponsor-card animate-card">
+                        <h3>Basic Support</h3>
+                        <div class="sponsor-price">₹5,000</div>
+                        <p>Monthly factor support for one patient</p>
+                        
+                        <ul class="sponsor-features">
+                            <li><i class="fas fa-check-circle"></i> 1 month factor supply</li>
+                            <li><i class="fas fa-check-circle"></i> Basic medical checkup</li>
+                            <li><i class="fas fa-check-circle"></i> Patient progress reports</li>
+                            <li><i class="fas fa-check-circle"></i> Thank you certificate</li>
+                        </ul>
+                        
+                        <button class="btn btn-outline">Select Plan</button>
+                    </div>
+                    
+                    <div class="sponsor-card featured animate-card">
+                        <h3>Comprehensive Care</h3>
+                        <div class="sponsor-price">₹25,000</div>
+                        <p>Complete care package for 6 months</p>
+                        
+                        <ul class="sponsor-features">
+                            <li><i class="fas fa-check-circle"></i> 6 months factor supply</li>
+                            <li><i class="fas fa-check-circle"></i> Regular medical checkups</li>
+                            <li><i class="fas fa-check-circle"></i> Counseling sessions</li>
+                            <li><i class="fas fa-check-circle"></i> Nutritional support</li>
+                            <li><i class="fas fa-check-circle"></i> Patient updates & photos</li>
+                            <li><i class="fas fa-check-circle"></i> Recognition certificate</li>
+                        </ul>
+                        
+                        <button class="btn btn-primary">Select Plan</button>
+                    </div>
+                    
+                    <div class="sponsor-card animate-card">
+                        <h3>Annual Sponsorship</h3>
+                        <div class="sponsor-price">₹50,000</div>
+                        <p>Complete care for one year</p>
+                        
+                        <ul class="sponsor-features">
+                            <li><i class="fas fa-check-circle"></i> Year-round factor supply</li>
+                            <li><i class="fas fa-check-circle"></i> All medical expenses covered</li>
+                            <li><i class="fas fa-check-circle"></i> Emergency medical support</li>
+                            <li><i class="fas fa-check-circle"></i> Education support for child</li>
+                            <li><i class="fas fa-check-circle"></i> Regular progress meetings</li>
+                            <li><i class="fas fa-check-circle"></i> Plaque of appreciation</li>
+                        </ul>
+                        
+                        <button class="btn btn-outline">Select Plan</button>
+                    </div>
+                </div>
+            </div> -->
+             
+            <!-- Donation Benefits -->
+            <div class="donation-benefits animate-fade-in">
+                <h2 class="section-title">Donation Benefits</h2>
+                <p class="section-subtitle">How your contribution makes a difference</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card animate-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3>Factor Support</h3>
+                        <p>₹1,000 provides factor concentrate for emergency treatment of one patient</p>
+                    </div>
+                    
+                    <div class="benefit-card animate-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3>Medical Care</h3>
+                        <p>₹5,000 covers complete medical checkup and consultation for 10 patients</p>
+                    </div>
+                    
+                    <div class="benefit-card animate-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Awareness</h3>
+                        <p>₹2,500 helps conduct awareness sessions in one school or community</p>
+                    </div>
+                    
+                    <div class="benefit-card animate-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Education</h3>
+                        <p>₹10,000 supports education expenses for a child with hemophilia for one year</p>
+                    </div>
+                </div>
+                
+                <div class="tax-benefits">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Tax Benefits</h3>
+                    <p>All donations to Hemophilia Care Society are eligible for 50% tax exemption under Section 80G of the Income Tax Act, 1961. We will provide you with a receipt for tax purposes within 15 days of your donation.</p>
+                    <p><strong>Registration Details:</strong> Registered under Societies Registration Act, 1860. Registration No: MH/2008/456789. 80G Certificate No: AAATH1234F/80G/2023-24.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Head Office:</strong><br>
+                                123 Care Street, Medical Complex,<br>
+                                Mumbai, Maharashtra - 400001
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +91 22 1234 5678<br>
+                                Helpline: 1800-HEMO-HELP
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@hemophiliacare.org<br>
+                                donations@hemophiliacare.org
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="events.html">Events & Camps</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="news.html">News & Updates</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="patient-login.html">Patient Portal</a></li>
+                        <li><a href="staff-login.html">Staff Portal</a></li>
+                        <li><a href="volunteer.html">Volunteer Registration</a></li>
+                        <li><a href="#">Annual Report 2023</a></li>
+                        <li><a href="#">Financial Statement</a></li>
+                        <li><a href="#">80G Certificate</a></li>
+                        <li><a href="#">Transparency Report</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, services, and hemophilia care news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hemophilia Care Society. All Rights Reserved. | Registration No: MH/2023/123456 | 80G No: AAATH1234F/80G/2023-24</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">This is a frontend-only demonstration website for UI/UX purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donation Confirmation Modal -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart"></i> Thank You for Your Donation!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; color: var(--success); margin-bottom: 1.5rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Donation Successful!</h3>
+                    <p>Thank you for supporting hemophilia care. Your contribution will help provide life-saving treatment to patients in need.</p>
+                    <p style="margin-top: 1rem;"><strong>Transaction ID:</strong> HCS-DON-2023-12345</p>
+                    <p><strong>Amount:</strong> ₹5,000</p>
+                    <p style="margin-top: 1.5rem;">Your 80G receipt will be emailed to you within 24 hours.</p>
+                    <button class="btn btn-primary" style="margin-top: 2rem;">Download Receipt</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+        // Donate Page Specific Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Donation amount buttons
+            document.querySelectorAll('.amount-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons in the same container
+                    this.parentElement.querySelectorAll('.amount-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update donation form amount
+                    const amount = this.textContent.replace('₹', '').replace('/month', '');
+                    const donationFormInput = document.querySelector('#donationForm input[type="number"]');
+                    if (donationFormInput) {
+                        donationFormInput.value = amount;
+                    }
+                });
+            });
+            
+            // Form tabs
+            const formTabs = document.querySelectorAll('.form-tab');
+            const tabContents = document.querySelectorAll('.form-tab-content');
+            
+            formTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    formTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    const activeContent = document.getElementById(tabId);
+                    if (activeContent) {
+                        activeContent.classList.add('active');
+                    }
+                });
+            });
+            
+            // Payment method selection
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-method').forEach(m => {
+                        m.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Donation form submission
+            const donationForm = document.getElementById('donationForm');
+            if (donationForm) {
+                donationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const amount = formData.get('amount') || '5,000';
+                    
+                    // Show confirmation modal
+                    ModalManager.open('donationModal');
+                    
+                    // Reset form
+                    this.reset();
+                });
+            }
+            
+            // Sponsor plan selection
+            document.querySelectorAll('.sponsor-card .btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const planTitle = this.closest('.sponsor-card').querySelector('h3').textContent;
+                    const planPrice = this.closest('.sponsor-card').querySelector('.sponsor-price').textContent;
+                    
+                    // Open donation form with pre-filled amount
+                    const priceNumber = planPrice.replace('₹', '').replace(',', '');
+                    const donationFormInput = document.querySelector('#donationForm input[type="number"]');
+                    if (donationFormInput) {
+                        donationFormInput.value = priceNumber;
+                    }
+                    
+                    // Scroll to donation form
+                    document.querySelector('#donate-now').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Show message
+                    alert(`Thank you for choosing the ${planTitle} plan! The amount has been pre-filled in the donation form.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

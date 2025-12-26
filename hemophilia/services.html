@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* Services Page Specific Styles */
+        .services-hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(45, 141, 181, 0.85)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .services-content {
+            padding: 5rem 0;
+        }
+        
+        .service-detail {
+            margin-bottom: 4rem;
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .service-icon-large {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            background-color: var(--light-blue);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-info {
+            flex: 1;
+        }
+        
+        .service-process {
+            background-color: var(--light-blue);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .eligibility-criteria {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #fff8e1;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .eligibility-criteria h4 {
+            color: var(--warning);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .service-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--success);
+        }
+        
+        .stat-box.danger {
+            border-top-color: var(--danger);
+        }
+        
+        .stat-box.warning {
+            border-top-color: var(--warning);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            color: var(--medium-gray);
+            font-size: 1rem;
+        }
+        
+        .service-cta {
+            background-color: var(--light-blue);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .service-cta h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .service-cta .btn {
+            margin-top: 1.5rem;
+            min-width: 200px;
+        }
+        
+        @media (max-width: 768px) {
+            .services-hero {
+                padding: 3rem 0;
+            }
+            
+            .services-content {
+                padding: 3rem 0;
+            }
+            
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .process-steps,
+            .service-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-cta {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Hemophilia Care Society</h1>
+                        <p>Supporting Patients, Creating Awareness</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="services.html" class="nav-link active">Services</a>
+                    <a href="events.html" class="nav-link">Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="donate.html" class="nav-link donate-link">Donate</a><br>
+                </nav>
+                
+                <div class="nav-actions">
+                    <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                    <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+                </div>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="services.html" class="nav-link active">Services</a>
+            <a href="events.html" class="nav-link">Events</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="news.html" class="nav-link">News</a>
+            <a href="donate.html" class="nav-link">Donate</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mobile-actions">
+                <a href="patient-login.html" class="btn btn-outline">Patient Login</a>
+                <a href="staff-login.html" class="btn btn-primary">Staff Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <div class="container">
+            <div class="hero-content animate-slide-up">
+                <h1 class="hero-title">Our Comprehensive Services</h1>
+                <p class="hero-description">Providing complete care and support for hemophilia patients through specialized medical services, counseling, and emergency assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Content -->
+    <section class="services-content">
+        <div class="container">
+            <!-- Free Factor Support -->
+            <div class="service-detail animate-fade-in" id="factor-support">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Free Factor Support</h2>
+                        <p>Providing life-saving clotting factors (Factor VIII, IX, and FIBA) to patients at no cost.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>How It Works</h3>
+                    <p>Our free factor support program ensures that no patient goes without essential clotting factors due to financial constraints. We maintain a stock of various clotting factors and distribute them through:</p>
+                    
+                    <div class="service-process">
+                        <h4>Distribution Process</h4>
+                        <div class="process-steps">
+                            <div class="process-step animate-card">
+                                <div class="step-number">1</div>
+                                <h4>Patient Registration</h4>
+                                <p>Register with medical documents and diagnosis reports</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">2</div>
+                                <h4>Medical Assessment</h4>
+                                <p>Doctor evaluation to determine factor type and dosage</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">3</div>
+                                <h4>Factor Issuance</h4>
+                                <p>Monthly factor distribution at our centers or via home delivery</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">4</div>
+                                <h4>Regular Follow-up</h4>
+                                <p>Monthly checkups and dosage adjustments as needed</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="eligibility-criteria">
+                        <h4><i class="fas fa-clipboard-check"></i> Eligibility Criteria</h4>
+                        <ul>
+                            <li>Confirmed diagnosis of hemophilia or other bleeding disorder</li>
+                            <li>Annual family income below ₹5,00,000</li>
+                            <li>No access to factor support through insurance or government schemes</li>
+                            <li>Regular medical follow-up and compliance with treatment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Medical Camps -->
+            <div class="service-detail animate-fade-in" id="medical-camps">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Medical Camps</h2>
+                        <p>Regular medical checkup camps and specialized hemophilia care facilities.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Camp Features</h3>
+                    <p>Our medical camps provide comprehensive healthcare services specifically designed for hemophilia patients:</p>
+                    
+                    <div class="service-stats">
+                        <div class="stat-box animate-card">
+                            <div class="stat-value">85+</div>
+                            <div class="stat-label">Camps Organized</div>
+                        </div>
+                        
+                        <div class="stat-box animate-card">
+                            <div class="stat-value">3,500+</div>
+                            <div class="stat-label">Patients Screened</div>
+                        </div>
+                        
+                        <div class="stat-box animate-card">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Specialist Doctors</div>
+                        </div>
+                        
+                        <div class="stat-box animate-card">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Patient Satisfaction</div>
+                        </div>
+                    </div>
+                    
+                    <h4>Services Offered at Camps:</h4>
+                    <div class="process-steps">
+                        <div class="process-step animate-card">
+                            <i class="fas fa-stethoscope" style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                            <h4>Specialist Consultation</h4>
+                            <p>Consultation with hematologists and physiotherapists</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <i class="fas fa-tint" style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                            <h4>Blood Testing</h4>
+                            <p>Factor level testing and inhibitor screening</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <i class="fas fa-x-ray" style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                            <h4>Joint Assessment</h4>
+                            <p>Ultrasound screening for joint damage</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <i class="fas fa-capsules" style="font-size: 2rem; color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                            <h4>Free Medication</h4>
+                            <p>Distribution of factor concentrates and pain relief</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Counseling Support -->
+            <div class="service-detail animate-fade-in" id="counseling">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Counseling Support</h2>
+                        <p>Psychological counseling for patients and families to cope with hemophilia challenges.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Comprehensive Mental Health Support</h3>
+                    <p>Living with hemophilia can be emotionally challenging. Our counseling services provide the psychological support needed for patients and families:</p>
+                    
+                    <div class="service-stats">
+                        <div class="stat-box warning animate-card">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Counseling Sessions</div>
+                        </div>
+                        
+                        <div class="stat-box warning animate-card">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Trained Counselors</div>
+                        </div>
+                        
+                        <div class="stat-box warning animate-card">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Helpline Support</div>
+                        </div>
+                        
+                        <div class="stat-box warning animate-card">
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Reported Improvement</div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-steps">
+                        <div class="process-step animate-card">
+                            <h4>Individual Counseling</h4>
+                            <p>One-on-one sessions with clinical psychologists specialized in chronic illness management</p>
+                            <a href="#" class="btn btn-outline btn-small">Book Session</a>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4>Family Support</h4>
+                            <p>Counseling for family members to help them support their loved ones effectively</p>
+                            <a href="#" class="btn btn-outline btn-small">Learn More</a>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4>Support Groups</h4>
+                            <p>Weekly support group meetings where patients can share experiences and coping strategies</p>
+                            <a href="#" class="btn btn-outline btn-small">Join Group</a>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4>Child Psychology</h4>
+                            <p>Specialized counseling for children with hemophilia and their parents</p>
+                            <a href="#" class="btn btn-outline btn-small">Child Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Blood Donation Support -->
+            <div class="service-detail animate-fade-in" id="blood-donation">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Blood Donation Support</h2>
+                        <p>Organizing blood donation drives and maintaining a blood bank for emergencies.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Ensuring Adequate Blood Supply</h3>
+                    <p>Hemophilia patients often require blood products during surgeries or major bleeds. Our blood donation support program ensures availability:</p>
+                    
+                    <div class="service-process">
+                        <h4>Our Blood Bank Services</h4>
+                        <div class="process-steps">
+                            <div class="process-step animate-card">
+                                <h4><i class="fas fa-hand-holding-water"></i> Regular Drives</h4>
+                                <p>Monthly blood donation camps across different locations</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <h4><i class="fas fa-user-friends"></i> Donor Registry</h4>
+                                <p>Registered network of 500+ regular blood donors</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <h4><i class="fas fa-ambulance"></i> Emergency Supply</h4>
+                                <p>24/7 blood product availability for emergency situations</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <h4><i class="fas fa-shield-alt"></i> Safe Screening</h4>
+                                <p>Rigorous testing for infections and compatibility</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="eligibility-criteria" style="background-color: #ffebee; border-left-color: var(--ribbon-red);">
+                        <h4><i class="fas fa-heart"></i> Become a Blood Donor</h4>
+                        <p>Join our life-saving mission by registering as a regular blood donor. Requirements:</p>
+                        <ul>
+                            <li>Age: 18-65 years</li>
+                            <li>Weight: Minimum 50 kg</li>
+                            <li>Hemoglobin: Minimum 12.5 g/dL</li>
+                            <li>Good general health</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">
+                            <i class="fas fa-heart"></i> Register as Donor
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Emergency Help -->
+            <div class="service-detail animate-fade-in" id="emergency">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Emergency Help</h2>
+                        <p>24/7 emergency helpline and rapid response for bleeding episodes.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Immediate Response System</h3>
+                    <p>Our emergency response system ensures that help reaches patients within the critical window during bleeding episodes:</p>
+                    
+                    <div class="service-stats">
+                        <div class="stat-box danger animate-card">
+                            <div class="stat-value">15 min</div>
+                            <div class="stat-label">Average Response Time</div>
+                        </div>
+                        
+                        <div class="stat-box danger animate-card">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Emergency Operations</div>
+                        </div>
+                        
+                        <div class="stat-box danger animate-card">
+                            <div class="stat-value">50+</div>
+                            <div class="stat-label">Emergency Vehicles</div>
+                        </div>
+                        
+                        <div class="stat-box danger animate-card">
+                            <div class="stat-value">100+</div>
+                            <div class="stat-label">Trained Responders</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-process">
+                        <h4>Emergency Response Protocol</h4>
+                        <div class="process-steps">
+                            <div class="process-step animate-card">
+                                <div class="step-number">1</div>
+                                <h4>Emergency Call</h4>
+                                <p>Patient calls our 24/7 helpline: 1800-HEMO-HELP</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">2</div>
+                                <h4>Rapid Assessment</h4>
+                                <p>Trained medical staff assess severity and location</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">3</div>
+                                <h4>Dispatch Team</h4>
+                                <p>Nearest emergency team dispatched with factor supply</p>
+                            </div>
+                            
+                            <div class="process-step animate-card">
+                                <div class="step-number">4</div>
+                                <h4>Hospital Coordination</h4>
+                                <p>Alert nearest hospital and arrange admission if needed</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-danger btn-large emergency-btn">
+                            <i class="fas fa-phone-alt"></i> Call Emergency: 1800-HEMO-HELP
+                        </button>
+                        <p class="form-note" style="margin-top: 1rem;">Available 24 hours a day, 7 days a week</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Awareness Programs -->
+            <div class="service-detail animate-fade-in" id="awareness">
+                <div class="service-header">
+                    <div class="service-icon-large">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="service-info">
+                        <h2>Awareness Programs</h2>
+                        <p>Community education to dispel myths and spread awareness about hemophilia.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Educating Communities</h3>
+                    <p>We conduct comprehensive awareness programs to educate the public about hemophilia, reduce stigma, and promote early diagnosis:</p>
+                    
+                    <div class="process-steps">
+                        <div class="process-step animate-card">
+                            <h4><i class="fas fa-school"></i> School Programs</h4>
+                            <p>Awareness sessions in schools about bleeding disorders and first aid</p>
+                            <p class="text-small">Reached 250+ schools, 50,000+ students</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4><i class="fas fa-user-md"></i> Medical Workshops</h4>
+                            <p>Training programs for doctors and nurses on hemophilia management</p>
+                            <p class="text-small">Trained 1,200+ healthcare professionals</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4><i class="fas fa-megaphone"></i> Public Campaigns</h4>
+                            <p>Mass media campaigns and community events on World Hemophilia Day</p>
+                            <p class="text-small">Coverage in 15+ cities, reaching millions</p>
+                        </div>
+                        
+                        <div class="process-step animate-card">
+                            <h4><i class="fas fa-book"></i> Educational Material</h4>
+                            <p>Distribution of brochures, books, and digital content in multiple languages</p>
+                            <p class="text-small">50,000+ copies distributed annually</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="service-cta animate-fade-in">
+                <h2>Need Our Services?</h2>
+                <p>If you or a loved one needs any of our services, get in touch with us today. Our team is ready to help.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                    <a href="patient-login.html" class="btn btn-secondary">
+                        <i class="fas fa-user-injured"></i> Register as Patient
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Head Office:</strong><br>
+                                123 Care Street, Medical Complex,<br>
+                                Mumbai, Maharashtra - 400001
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone:</strong><br>
+                                +91 22 1234 5678<br>
+                                Helpline: 1800-HEMO-HELP
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email:</strong><br>
+                                info@hemophiliacare.org<br>
+                                support@hemophiliacare.org
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="events.html">Events & Camps</a></li>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="news.html">News & Updates</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="patient-login.html">Patient Portal</a></li>
+                        <li><a href="staff-login.html">Staff Portal</a></li>
+                        <li><a href="volunteer.html">Volunteer Registration</a></li>
+                        <li><a href="#">Annual Report 2023</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Transparency Report</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, services, and hemophilia care news.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hemophilia Care Society. All Rights Reserved. | Registration No: MH/2023/123456</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">This is a frontend-only demonstration website for UI/UX purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Emergency Help Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-ambulance"></i> Emergency Assistance Request</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Emergency form content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+</html>

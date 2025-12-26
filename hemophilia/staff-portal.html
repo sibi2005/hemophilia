@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal | Hemophilia Care Society</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <style>
+        /* Staff Portal Specific Styles */
+        .staff-portal {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .portal-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #9fbecc 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portal-nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .portal-nav a {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .portal-nav a:hover {
+            color: white;
+        }
+        
+        .portal-nav a.active {
+            color: white;
+        }
+        
+        .portal-nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--ribbon-red);
+        }
+        
+        .portal-main {
+            flex: 1;
+            padding: 2rem 0;
+            background-color: var(--light-gray);
+        }
+        
+        .portal-sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .portal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            color: var(--dark-gray);
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            background-color: var(--light-blue);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .stat-card.warning {
+            border-top-color: var(--warning);
+            background-color: #fff8e1;
+        }
+        
+        .stat-card.danger {
+            border-top-color: var(--danger);
+            background-color: #ffebee;
+        }
+        
+        .stat-card.success {
+            border-top-color: var(--success);
+            background-color: #e8f5e9;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+        
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .portal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .portal-table th,
+        .portal-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .portal-table th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .portal-table tr:hover {
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-emergency {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .btn-view {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-edit {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-approve {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portal-nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .portal-content {
+                padding: 1.5rem;
+            }
+            
+            .portal-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="staff-portal">
+    <!-- Portal Header -->
+    <header class="portal-header">
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Staff Portal</h1>
+                        <p>Hemophilia Care Society Admin</p>
+                    </div>
+                </div>
+                
+                <nav class="portal-nav">
+                    <a href="#dashboard" class="active">Dashboard</a>
+                    <a href="#patients">Patients</a>
+                    <a href="#stock">Factor Stock</a>
+                    <a href="#events">Events</a>
+                    <a href="#reports">Reports</a>
+                    <a href="index.html" class="btn btn-outline" style="color: white; border-color: white;">Main Site</a>
+                    <a href="staff-login.html" class="btn btn-secondary">Logout</a>
+                </nav>
+                
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Portal Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#patients" class="nav-link">Patients</a>
+            <a href="#stock" class="nav-link">Factor Stock</a>
+            <a href="#events" class="nav-link">Events</a>
+            <a href="#reports" class="nav-link">Reports</a>
+            <a href="index.html" class="btn btn-outline">Main Site</a>
+            <a href="staff-login.html" class="btn btn-secondary">Logout</a>
+        </div>
+    </header>
+
+    <!-- Portal Main Content -->
+    <main class="portal-main">
+        <div class="container">
+            <div class="portal-grid">
+                <!-- Sidebar -->
+                <aside class="portal-sidebar">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3>Dr. Anjali Sharma</h3>
+                        <p>Medical Administrator</p>
+                        <p class="user-id">ID: HCS-ADMIN-042</p>
+                    </div>
+                    
+                    <ul class="sidebar-menu">
+                        <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#patients"><i class="fas fa-user-injured"></i> Patient Management</a></li>
+                        <li><a href="#medical"><i class="fas fa-file-medical"></i> Medical Records</a></li>
+                        <li><a href="#stock"><i class="fas fa-pills"></i> Factor Stock</a></li>
+                        <li><a href="#events"><i class="fas fa-calendar-alt"></i> Event Management</a></li>
+                        <li><a href="#staff"><i class="fas fa-users"></i> Staff Management</a></li>
+                        <li><a href="#reports"><i class="fas fa-chart-bar"></i> Reports & Analytics</a></li>
+                        <li><a href="#content"><i class="fas fa-edit"></i> Content Control</a></li>
+                        <li><a href="#volunteers"><i class="fas fa-hands-helping"></i> Volunteer Portal</a></li>
+                        <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </aside>
+                
+                <!-- Main Content -->
+                <div class="portal-content">
+                    <div id="dashboard" class="portal-section active">
+                        <h2>Dashboard Overview</h2>
+                        <p>Welcome back, Dr. Sharma. Here's an overview of the society's activities.</p>
+                        
+                        <!-- Stats Cards -->
+                        <div class="dashboard-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">1,247</div>
+                                <div class="stat-label">Total Patients</div>
+                                <div class="stat-trend success">+5.2% this month</div>
+                            </div>
+                            
+                            <div class="stat-card warning">
+                                <div class="stat-number">42</div>
+                                <div class="stat-label">Active Emergencies</div>
+                                <div class="stat-trend">Requires attention</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Upcoming Camps</div>
+                                <div class="stat-trend">Next: 25th July</div>
+                            </div>
+                            
+                            <div class="stat-card danger">
+                                <div class="stat-number">2,850</div>
+                                <div class="stat-label">Factor Units Available</div>
+                                <div class="stat-trend">Low stock alert</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary" onclick="openSection('patients')">
+                                <i class="fas fa-user-plus"></i> Add New Patient
+                            </button>
+                            <button class="btn btn-secondary" onclick="openSection('stock')">
+                                <i class="fas fa-pills"></i> Manage Factor Stock
+                            </button>
+                            <button class="btn btn-outline" onclick="openSection('events')">
+                                <i class="fas fa-calendar-plus"></i> Create New Event
+                            </button>
+                            <button class="btn btn-outline" onclick="openSection('reports')">
+                                <i class="fas fa-chart-pie"></i> Generate Reports
+                            </button>
+                        </div>
+                        
+                        <!-- Recent Alerts -->
+                        <h3>Recent Alerts</h3>
+                        <div class="card alert-card" style="border-left-color: var(--danger);">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Low Factor Stock</h4>
+                            <p>Factor VIII stock is below minimum threshold (500 units). Please place new order.</p>
+                            <button class="btn btn-primary" onclick="openSection('stock')">Manage Stock</button>
+                        </div>
+                        
+                        <!-- Recent Patients -->
+                        <h3>Recent Patient Registrations</h3>
+                        <div class="table-responsive">
+                            <table class="portal-table">
+                                <thead>
+                                    <tr>
+                                        <th>Patient ID</th>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Hemophilia Type</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>HCS-2023-156</td>
+                                        <td>Rahul Verma</td>
+                                        <td>24</td>
+                                        <td>Hemophilia A</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn btn-view"><i class="fas fa-eye"></i></button>
+                                                <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>HCS-2023-155</td>
+                                        <td>Priya Singh</td>
+                                        <td>32</td>
+                                        <td>Hemophilia B</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="action-btn btn-view"><i class="fas fa-eye"></i></button>
+                                                <button class="action-btn btn-approve"><i class="fas fa-check"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Other sections would be here -->
+                    <div id="patients" class="portal-section" style="display: none;">
+                        <h2>Patient Management</h2>
+                        <!-- Patient management content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        // Staff Portal Specific Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize mobile menu
+            initMobileMenu();
+            
+            // Portal navigation
+            function openSection(sectionId) {
+                // Hide all sections
+                document.querySelectorAll('.portal-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show selected section
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.style.display = 'block';
+                }
+                
+                // Update active menu item
+                document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                const activeLink = document.querySelector(`.sidebar-menu a[href="#${sectionId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+            }
+            
+            // Set up sidebar navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('href').substring(1);
+                    openSection(sectionId);
+                });
+            });
+            
+            // Initialize animations
+            AnimationManager.init();
+        });
+    </script>
+</body>
+</html>
